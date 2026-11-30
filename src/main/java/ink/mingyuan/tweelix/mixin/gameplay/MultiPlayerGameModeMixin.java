@@ -3,6 +3,7 @@ package ink.mingyuan.tweelix.mixin.gameplay;
 import ink.mingyuan.tweelix.config.category.Tweaks;
 import ink.mingyuan.tweelix.event.ClientAttackEvents;
 import ink.mingyuan.tweelix.event.ClientUseEvents;
+import ink.mingyuan.tweelix.feature.MiningTweaks;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
@@ -38,6 +39,14 @@ public class MultiPlayerGameModeMixin {
                 .onUseBlock(player, hand, hitResult, player.getItemInHand(hand));
         if (result != InteractionResult.PASS) {
             cir.setReturnValue(result);
+        }
+    }
+
+    /** 探测可疑方块期间阻止自动释放：右键未按住时原版每 tick 会发 RELEASE_USE_ITEM，导致刷子永远到不了第 5 tick */
+    @Inject(method = "releaseUsingItem", at = @At("HEAD"), cancellable = true)
+    private void onReleaseUsingItem(Player player, CallbackInfo ci) {
+        if (MiningTweaks.isProbing()) {
+            ci.cancel();
         }
     }
 

@@ -54,6 +54,7 @@ public class TweelixConfig implements IConfigHandler {
         configMap.put("NightVisionSub", NightVisionSub.OPTIONS);
         configMap.put("ShowCardinalIndicatorSub", ShowCardinalIndicatorSub.OPTIONS);
         configMap.put("AutoReplantSub", AutoReplantSub.OPTIONS);
+        configMap.put("ProtectSuspiciousBlocksSub", ProtectSuspiciousBlocksSub.OPTIONS);
 
 
     }

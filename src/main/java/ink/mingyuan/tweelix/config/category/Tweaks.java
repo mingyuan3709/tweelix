@@ -41,10 +41,14 @@ public class Tweaks {
     public static final ConfigBooleanHotkeyedWithSettings FREE_CAM = new ConfigBooleanHotkeyedWithSettings(
             "freeCamera", false, "", "Open the free camera", FreeCameraSub.OPTIONS).apply(TRANSLATION_KEY);
 
-    public static final ConfigBooleanHotkeyed PROTECT_SUSPICIOUS_BLOCKS = new ConfigBooleanHotkeyed(
-            "protectSuspiciousBlocks",false,"",
-            "Protect suspicious blocks, except when squatting down"
-    ).apply(TRANSLATION_KEY);
+    public static final ConfigBooleanHotkeyedWithSettings PROTECT_SUSPICIOUS_BLOCKS =
+            new ConfigBooleanHotkeyedWithSettings(
+                    "protectSuspiciousBlocks",
+                    false,
+                    "",
+                    "Protect suspicious blocks, except when squatting down",
+                    ProtectSuspiciousBlocksSub.OPTIONS
+            ).apply(TRANSLATION_KEY);
 
     public static final ConfigBooleanHotkeyedWithSettings EMPTY_INVENTORY =
             new ConfigBooleanHotkeyedWithSettings(
