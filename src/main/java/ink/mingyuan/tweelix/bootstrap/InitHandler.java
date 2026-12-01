@@ -36,6 +36,8 @@ public class InitHandler implements IInitializationHandler {
         FeaturesManager.register(VisitorMode::init);
         FeaturesManager.register(MiningTweaks.getInstance()::init);
         FeaturesManager.register(BedrockCeiling::init);
+        FeaturesManager.register(PortalChunkRange::init);
+        FeaturesManager.register(FireSpreadRange::init);
         FeaturesManager.register(FreeCam.getInstance()::init);
         FeaturesManager.register(SignCommand.getInstance()::init);
         FeaturesManager.register(CommandDelayScheduler.getInstance()::init);
