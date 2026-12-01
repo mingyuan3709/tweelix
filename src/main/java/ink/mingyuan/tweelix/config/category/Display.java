@@ -25,14 +25,19 @@ public class Display {
             new ConfigBooleanHotkeyed("drawBedrockCeilingBlocks", false, "",
                     "Draw positions where the Nether ceiling has only one layer of bedrock").apply(TRANSLATION_KEY);
 
-    public static final ConfigBoolean DRAW_PORTAL_CHUNK_RANGE =
-            new ConfigBoolean("drawPortalChunkRange", false,
+    public static final ConfigBooleanHotkeyed DRAW_PORTAL_CHUNK_RANGE =
+            new ConfigBooleanHotkeyed("drawPortalChunkRange", false, "",
                     "Draw the chunk loading range a portal produces when triggered (3x3 strong, 5x5 weak, 7x7 border)")
                     .apply(TRANSLATION_KEY);
 
     public static final ConfigBooleanHotkeyed DRAW_FIRE_SPREAD_RANGE =
             new ConfigBooleanHotkeyed("drawFireSpreadRange", false, "",
                     "Draw the range where fire and lava could theoretically ignite blocks")
+                    .apply(TRANSLATION_KEY);
+
+    public static final ConfigBoolean DISABLE_END_FLASH =
+            new ConfigBoolean("disableEndFlash", false,
+                    "Disable the periodic flash that appears in the End sky (visual only, sound unaffected)")
                     .apply(TRANSLATION_KEY);
 
     public static final ConfigBooleanWithSettings GAME_MODE_SWITCHER_CONFIG =
@@ -75,6 +80,7 @@ public class Display {
             DRAW_BEDROCK_CEILING_BLOCKS,
             DRAW_PORTAL_CHUNK_RANGE,
             DRAW_FIRE_SPREAD_RANGE,
+            DISABLE_END_FLASH,
             GAME_MODE_SWITCHER_CONFIG,
             NIGHT_VISION,
             SHOW_CARDINAL_INDICATOR,
