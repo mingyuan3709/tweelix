@@ -35,8 +35,11 @@ public class InputHandler implements IKeybindProvider, IKeyboardInputHandler, IM
                 Tweaks.MINING_COOLDOWN,
                 Tweaks.PROTECT_SUSPICIOUS_BLOCKS,
                 Tweaks.BLACKLIST_DIGGER,
+                Tweaks.AUTO_REPLANT,
                 Tweaks.FREE_CAM,
-                Display.DRAW_BEDROCK_CEILING_BLOCKS
+                Display.DRAW_BEDROCK_CEILING_BLOCKS,
+                Display.DRAW_PORTAL_CHUNK_RANGE,
+                Display.DRAW_FIRE_SPREAD_RANGE
         );
     }
 
