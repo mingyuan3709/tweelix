@@ -58,11 +58,14 @@ public abstract class CameraMixin {
 
     @Inject(method = "extractRenderState", at = @At("RETURN"))
     private void disableSmartCullIfNeeded(CameraRenderState cameraState, DeltaTracker deltaTracker, CallbackInfo ci) {
-        if (Tweaks.FREE_CAM.getBooleanValue()) {
-            assert this.level != null;
-            if (this.level.getBlockState(this.blockPosition).isSolidRender()) {
-                cameraState.smartCull = false;
-            }
+        // tweelix 的 freecam 不切换相机实体，本地玩家的 isSpectator() 恒为 false，
+        // 因此 Camera.extractRenderState 里原生的 "isSpectator() && isSolidRender()" 分支永远不会触发。
+        // 这里在渲染状态提交给 SectionOcclusionGraph 之前，直接关掉本帧的区块遮挡剔除：
+        // 只改这一帧的 cameraState（引用传递，SectionOcclusionGraph 读的正是它），
+        // 不碰全局 Minecraft.smartCull，也不伪装玩家实体——保持 tweelix 的相机劫持架构。
+        // 只要 freecam 真正处于激活状态就关闭，避免 flood-fill 剔除在相机快速进入方块时的滞后导致看不见。
+        if (Tweaks.FREE_CAM.getBooleanValue() && FreeCam.getInstance().isActive()) {
+            cameraState.smartCull = false;
         }
     }
 
