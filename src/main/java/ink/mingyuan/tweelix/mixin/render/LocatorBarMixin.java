@@ -2,11 +2,11 @@ package ink.mingyuan.tweelix.mixin.render;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import ink.mingyuan.tweelix.config.category.Display;
 import ink.mingyuan.tweelix.feature.cardinaldirection.CardinalDirectionFeature;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
 import net.minecraft.client.gui.contextualbar.LocatorBar;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -36,7 +36,7 @@ public class LocatorBarMixin {
     @Unique private TrackedWaypoint tweelix$currentWaypoint;
 
     @Inject(method = "lambda$extractRenderState$1", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
             ordinal = 0))
     private void captureWaypoint(Entity cameraEntity, Level level, PartialTickSupplier partialTickSupplier,
                                  GuiGraphicsExtractor graphics, int top, TrackedWaypoint trackedWaypoint,
@@ -45,9 +45,9 @@ public class LocatorBarMixin {
     }
 
     @WrapOperation(method = "lambda$extractRenderState$1", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
+            target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIIII)V",
             ordinal = 0))
-    private void wrapIconBlit(GuiGraphicsExtractor instance, RenderPipeline pipeline, Identifier sprite,
+    private void wrapIconBlit(GuiGraphicsExtractor instance, GuiPipeline pipeline, Identifier sprite,
                               int x, int y, int width, int height, int color, Operation<Void> original) {
         TrackedWaypoint waypoint = this.tweelix$currentWaypoint;
         Entity camera = this.minecraft.getCameraEntity();
@@ -79,7 +79,7 @@ public class LocatorBarMixin {
                 float near = style.nearDistance();
                 float far = style.farDistance();
                 float progress = (far - near) > 0.001F
-                        ? 1.0F - Mth.clamp((distance - near) / (far - near), 0.0F, 1.0F)
+                        ? 1.0F - Math.clamp((distance - near) / (far - near), 0.0F, 1.0F)
                         : 1.0F;
                 int baseSize = 9;
                 int minSize = 5;

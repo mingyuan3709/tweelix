@@ -54,6 +54,11 @@ public enum TweelixIcons implements IGuiIcon {
     }
 
     @Override
+    public void renderAt(GuiContext guiContext, int x, int y, boolean enabled, boolean selected) {
+        this.renderAt(guiContext, x, y, 0.0F, enabled, selected);
+    }
+
+    @Override
     public void renderAt(GuiContext guiContext, int x, int y, float zLevel, boolean enabled, boolean selected) {
         int u = this.u;
         int v = this.v;

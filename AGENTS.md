@@ -2,7 +2,7 @@
 
 This file provides context for AI assistants working on this project.
 
-## Project Type: Fabric 客户端模组（Minecraft 26.3，单项目）
+## Project Type: Fabric 客户端模组（Minecraft 26.4，单项目）
 
 - 单项目结构：根目录即 Fabric 模组，源码在 `src/`，无子模块
 - Gradle Wrapper 9.7.1，需要 JDK 25（`gradle.properties` 的 `org.gradle.java.home`）

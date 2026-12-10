@@ -2,7 +2,8 @@ package ink.mingyuan.tweelix.mixin.gui;
 
 import ink.mingyuan.tweelix.util.ISignScreenBridge;
 import ink.mingyuan.tweelix.util.SignPasteBridge;
-import net.minecraft.client.gui.font.TextFieldHelper;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
@@ -16,6 +17,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.lang.reflect.Array;
+import java.lang.reflect.Field;
 import java.util.List;
 
 @Mixin(AbstractSignEditScreen.class)
@@ -25,10 +28,26 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
     @Shadow @Final private String[] messages;
     @Shadow @Final private SignTextSlot slot;
     @Shadow private SignText.Mutable text;
-    @Shadow private int line;
 
-    // 🆕 获取 signField 以便更新光标
-    @Shadow private TextFieldHelper signField;
+    // 26.4：单行 TextFieldHelper signField / line 字段已移除，改为 signLines(SignLineEditBox[]) 数组。
+    // SignLineEditBox 为包级私有类，通过反射访问该数组。
+    private static Field tweelix$signLinesField() {
+        try {
+            Field f = AbstractSignEditScreen.class.getDeclaredField("signLines");
+            f.setAccessible(true);
+            return f;
+        } catch (NoSuchFieldException e) {
+            throw new RuntimeException("tweelix: signLines field not found in 26.4", e);
+        }
+    }
+
+    private Object tweelix$getSignLines() {
+        try {
+            return tweelix$signLinesField().get(this);
+        } catch (IllegalAccessException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     // 暂存屏幕用于粘贴（保持原有逻辑）
     @Inject(method = "keyPressed", at = @At("HEAD"))
@@ -43,7 +62,16 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
 
     @Override
     public int tweelix$getCurrentLine() {
-        return this.line;
+        Object signLines = this.tweelix$getSignLines();
+        if (signLines == null) return 0;
+        int len = Array.getLength(signLines);
+        for (int i = 0; i < len; i++) {
+            Object line = Array.get(signLines, i);
+            if (line instanceof AbstractWidget widget && widget.isFocused()) {
+                return i;
+            }
+        }
+        return 0;
     }
 
     @Override
@@ -58,7 +86,6 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
 
     @Override
     public int tweelix$getMaxLineWidth() {
-        // 直接使用 sign 提供的方法
         return this.sign.getMaxTextLineWidth();
     }
 
@@ -72,15 +99,17 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
         }
         this.sign.setText(this.text.asImmutable(), this.slot);
 
-        // 2. 设置光标行
-        this.line = Math.min(Math.max(targetCursorLine, 0), 3);
-
-        // 3. 🎯 将光标移到当前行末尾（不重建 GUI）
-        if (this.signField != null) {
-            String currentLineText = this.messages[this.line];
-            int endPos = currentLineText.length();
-            this.signField.setCursorPos(endPos);
-            this.signField.setSelectionPos(endPos);
+        // 2. 设置焦点行与光标到行尾（26.4：通过 signLines 数组）
+        int target = Math.min(Math.max(targetCursorLine, 0), 3);
+        Object signLines = this.tweelix$getSignLines();
+        if (signLines != null && target < Array.getLength(signLines)) {
+            Object lineWidget = Array.get(signLines, target);
+            if (lineWidget instanceof EditBox editBox) {
+                editBox.setValue(this.messages[target]);
+                editBox.setFocused(true);
+                editBox.setCursorPosition(this.messages[target].length());
+                editBox.setHighlightPos(this.messages[target].length());
+            }
         }
     }
 }

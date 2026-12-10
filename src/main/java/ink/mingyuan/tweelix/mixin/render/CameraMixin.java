@@ -66,7 +66,7 @@ public abstract class CameraMixin {
         }
     }
 
-    @Inject(method = "getFluidInCamera", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "calculateFogType", at = @At("HEAD"), cancellable = true)
     private void disableFluidFog(CallbackInfoReturnable<FogType> cir)
     {
         if (Tweaks.FREE_CAM.getBooleanValue())

@@ -28,7 +28,7 @@
   "depends": {
     "fabricloader": "*",
     "fabric-api": "*",
-    "minecraft": "~26.3",
-    "malilib": ">=0.30.2"
+    "minecraft": "~26.4",
+    "malilib": ">=0.31.0"
   }
 }

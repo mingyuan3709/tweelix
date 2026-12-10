@@ -73,11 +73,11 @@ public class GuiSubSettings extends GuiConfigsBaseExtended {
     protected int getBrowserHeight() { return dialogHeight - 24 - 20; }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float partialTicks)
+    public void extractRenderState(@NonNull GuiGraphicsExtractor drawContext)
     {
-        if (this.getParent() != null) this.getParent().extractRenderState(drawContext, mouseX, mouseY, partialTicks);
+        if (this.getParent() != null) this.getParent().extractRenderState(drawContext);
 
-        this.drawScreenBackground(GuiContext.fromGuiGraphics(drawContext), mouseX, mouseY);
+        this.drawScreenBackground(GuiContext.fromGuiGraphics(drawContext));
 
         drawContext.enableScissor(
                 this.dialogLeft,
@@ -86,15 +86,15 @@ public class GuiSubSettings extends GuiConfigsBaseExtended {
                 this.dialogTop + this.dialogHeight - 20
         );
 
-        super.extractRenderState(drawContext, mouseX, mouseY, partialTicks);
+        super.extractRenderState(drawContext);
 
         drawContext.disableScissor();
 
-        this.drawTitle(GuiContext.fromGuiGraphics(drawContext), mouseX, mouseY, partialTicks);
+        this.drawTitle(GuiContext.fromGuiGraphics(drawContext));
     }
 
     @Override
-    protected void drawScreenBackground(GuiContext ctx, int mx, int my) {
+    protected void drawScreenBackground(GuiContext ctx) {
         RenderUtils.drawOutlinedBox(ctx, dialogLeft, dialogTop, dialogWidth, dialogHeight, 0xFF000000, 0xFF555555);
     }
 
@@ -166,7 +166,7 @@ public class GuiSubSettings extends GuiConfigsBaseExtended {
     }
 
     @Override
-    protected void drawTitle(GuiContext ctx, int mouseX, int mouseY, float partialTicks)
+    protected void drawTitle(GuiContext ctx)
     {
         this.drawString(
                 ctx,

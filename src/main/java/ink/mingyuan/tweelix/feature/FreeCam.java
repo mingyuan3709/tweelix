@@ -59,7 +59,7 @@ public class FreeCam {
 
     public void changeLookDirection(float dx, float dy) {
         yaw = Mth.wrapDegrees(yaw + dx);
-        pitch = Mth.clamp(pitch + dy, -90.0f, 90.0f);
+        pitch = Math.clamp(pitch + dy, -90.0f, 90.0f);
     }
 
     // ---------- 状态切换 ----------

@@ -1,7 +1,6 @@
 package ink.mingyuan.tweelix.options;
 
 import fi.dy.masa.malilib.config.options.ConfigDouble;
-import net.minecraft.util.Mth;
 
 /**
  * 固定精度的 {@link ConfigDouble} 子类，保存/加载时自动四舍五入到指定位数。
@@ -27,7 +26,7 @@ public class ConfigDoublePrecise extends ConfigDouble {
     @Override
     protected double getClampedValue(double value) {
         // 先钳位，再截断精度
-        double clamped = Mth.clamp(value, this.getMinDoubleValue(), this.getMaxDoubleValue());
+        double clamped = Math.clamp(value, this.getMinDoubleValue(), this.getMaxDoubleValue());
         return Math.round(clamped * this.multiplier) / this.multiplier;
     }
 

@@ -139,3 +139,6 @@ runs/
 *.txt
 **/.codewhale/*
 !**/.codewhale/constitution.json
+
+# WorkBuddy workspace memory
+.workbuddy/

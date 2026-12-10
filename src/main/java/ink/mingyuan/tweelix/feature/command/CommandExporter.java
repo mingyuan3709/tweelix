@@ -8,9 +8,12 @@ import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.CommandNode;
 import ink.mingyuan.tweelix.Reference;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.CommandBox;
+import net.minecraft.commands.SuggestionBox;
+import net.minecraft.commands.suggestions.SuggestionContext;
 
 import java.io.IOException;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,11 +40,18 @@ public final class CommandExporter {
             return false;
         }
 
-        CommandDispatcher<ClientSuggestionProvider> dispatcher = mc.player.connection.getCommands();
+        // 26.4：命令树由 SuggestionBox 持有，dispatcher 为 CommandBox 的 protected 字段
+        SuggestionBox suggestionBox = mc.player.connection.commandSuggestions();
+        CommandDispatcher<SuggestionContext> dispatcher = getDispatcher(suggestionBox);
+        if (dispatcher == null) {
+            Reference.LOGGER.error("Failed to access client command dispatcher");
+            return false;
+        }
+
         JsonObject keys = new JsonObject();
         int[] counts = new int[2]; // [0] literal, [1] argument slot
 
-        for (CommandNode<ClientSuggestionProvider> child : dispatcher.getRoot().getChildren()) {
+        for (CommandNode<SuggestionContext> child : dispatcher.getRoot().getChildren()) {
             String rootName = child.getName();
             String prefix = rootName.equals("tweelix") ? "tweelix.command" : "commands." + rootName;
             walkCommandTree(child, prefix, keys, counts);
@@ -78,15 +88,28 @@ public final class CommandExporter {
         }
     }
 
-    private static void walkCommandTree(CommandNode<ClientSuggestionProvider> node, String currentPath,
+    @SuppressWarnings("unchecked")
+    private static CommandDispatcher<SuggestionContext> getDispatcher(SuggestionBox box) {
+        if (box == null) return null;
+        try {
+            Field f = CommandBox.class.getDeclaredField("dispatcher");
+            f.setAccessible(true);
+            return (CommandDispatcher<SuggestionContext>) f.get(box);
+        } catch (ReflectiveOperationException e) {
+            Reference.LOGGER.error("Failed to read command dispatcher via reflection", e);
+            return null;
+        }
+    }
+
+    private static void walkCommandTree(CommandNode<SuggestionContext> node, String currentPath,
                                         JsonObject out, int[] counts) {
-        boolean argument = node instanceof ArgumentCommandNode<ClientSuggestionProvider, ?>;
+        boolean argument = node instanceof ArgumentCommandNode<SuggestionContext, ?>;
         String label = argument ? "<" + node.getName() + ">" : node.getName();
 
         out.addProperty(currentPath + ".description", "Please translate: " + label);
         counts[argument ? 1 : 0]++;
 
-        for (CommandNode<ClientSuggestionProvider> child : node.getChildren()) {
+        for (CommandNode<SuggestionContext> child : node.getChildren()) {
             walkCommandTree(child, currentPath + "." + child.getName(), out, counts);
         }
     }

@@ -44,7 +44,9 @@ public abstract class GuiMainMenuMixin {
         gui.addButton(myButton, (button, mouseButton) -> {
             if (schematicsDir.exists() && schematicsDir.isDirectory()) {
                 Blaze3D.openPath(schematicsDir.toPath());
+                return true;
             }
+            return false;
         });
 
 

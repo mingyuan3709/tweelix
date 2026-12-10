@@ -4,7 +4,7 @@
 > *A vanilla-focused lightweight client-side utility mod.*
 
 [![License: LGPL-3.0](https://img.shields.io/badge/License-LGPL%203.0-blue.svg)](LICENSE.txt)
-[![Minecraft](https://img.shields.io/badge/Minecraft-26.3-green.svg)](https://www.minecraft.net)
+[![Minecraft](https://img.shields.io/badge/Minecraft-26.4-green.svg)](https://www.minecraft.net)
 [![Fabric](https://img.shields.io/badge/Fabric-✓-orange.svg)](#-支持平台-platforms)
 [![NeoForge](https://img.shields.io/badge/NeoForge-via%20Connector-lightgrey.svg)](https://modrinth.com/mod/connector)
 
@@ -32,7 +32,7 @@
 | <img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/fabric.svg" width="16" height="16"> Fabric | ✅ 官方支持 |
 | <img src="https://cdn.jsdelivr.net/npm/simple-icons@v7/icons/neoforge.svg" width="16" height="16"> NeoForge | ⚠️ 无官方版本，可通过 [Sinytra Connector](https://modrinth.com/mod/connector) 运行 |
 
-**Minecraft 版本：`26.3`**（官方构建仅 Fabric）
+**Minecraft 版本：`26.4`**（官方构建仅 Fabric）
 
 > **为什么不再提供 NeoForge 版本？**
 >
@@ -137,14 +137,14 @@
 
 项目为**单项目**结构：根目录即 Fabric 模组，源码位于 `src/`，没有子模块（原 `common` / `neoforge` / `fabric` 目录均已移除）。
 
-- 需要 **JDK 25**：Minecraft 26.3 的依赖为 class file 69，且 Loom 要求 Gradle 运行在 25 上。
+- 需要 **JDK 25**：Minecraft 26.4 的依赖为 class file 69，且 Loom 要求 Gradle 运行在 25 上。
   请在用户级 `%USERPROFILE%\.gradle\gradle.properties`（Linux/macOS 为 `~/.gradle/gradle.properties`）中配置本机 JDK 25，**不要写进仓库**：
   `org.gradle.java.home` 与 `org.gradle.java.installations.paths` 指向 JDK 25 目录。
 - Gradle Wrapper：9.7.1
 
 ```bash
 ./gradlew projects      # 只应出现根项目 tweelix（No sub-projects）
-./gradlew clean build   # 产物：build/libs/tweelix-<版本>-mc26.3-fabric.jar
+./gradlew clean build   # 产物：build/libs/tweelix-<版本>-mc26.4-fabric.jar
 ./gradlew runClient
 ```
 

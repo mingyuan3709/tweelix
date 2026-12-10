@@ -9,6 +9,7 @@ import ink.mingyuan.tweelix.mixin.accessor.HandledScreenAccessor;
 import ink.mingyuan.tweelix.util.NotifyUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -75,10 +76,9 @@ public class CrosshairCopy {
     private static Optional<TargetInfo> resolveItem(Minecraft client) {
         if (!(client.gui.screen() instanceof AbstractContainerScreen<?> screen)) return Optional.empty();
 
-        double mouseX = client.mouseHandler.xpos() * client.getWindow().getGuiScaledWidth() / client.getWindow().getWidth();
-        double mouseY = client.mouseHandler.ypos() * client.getWindow().getGuiScaledHeight() / client.getWindow().getHeight();
-
-        Slot slot = ((HandledScreenAccessor) screen).callGetSlotAt(mouseX, mouseY);
+        // 26.4: getHoveredSlot() is no-arg (computes scaled mouse pos internally) and returns SlotWidget.
+        SlotWidget hovered = ((HandledScreenAccessor) screen).callGetHoveredSlot();
+        Slot slot = hovered == null ? null : hovered.slot();
         if (slot == null || !slot.hasItem()) return Optional.empty();
 
         ItemStack stack = slot.getItem();

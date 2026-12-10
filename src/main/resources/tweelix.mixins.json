@@ -13,6 +13,7 @@
   },
   "client": [
     "accessor.CommandSuggestionsAccessor",
+    "accessor.EditBoxAccessor",
     "accessor.HandledScreenAccessor",
     "accessor.SuggestionsListAccessor",
     "compat.malilib.WidgetConfigOptionMixin",

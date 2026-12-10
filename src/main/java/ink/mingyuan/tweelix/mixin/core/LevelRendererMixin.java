@@ -40,9 +40,7 @@ public class LevelRendererMixin {
 
 
     @Inject(method = "render", at = @At("HEAD"))
-    private void beforeRender(GraphicsResourceAllocator resourceAllocator, boolean renderOutline,
-                              CameraRenderState cameraState, GpuBufferSlice terrainFog, Vector4f fogColor,
-                              boolean shouldRenderSky, boolean renderClouds, CallbackInfo ci) {
+    private void beforeRender(CallbackInfo ci) {
         this.tweelix$positionMatrix = RenderSystem.getModelViewMatrixCopy();
         this.tweelix$deltaTracker = Minecraft.getInstance().getDeltaTracker();
         this.tweelix$gameRenderer = Minecraft.getInstance().gameRenderer;

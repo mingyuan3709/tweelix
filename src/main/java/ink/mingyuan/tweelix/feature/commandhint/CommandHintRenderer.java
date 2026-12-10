@@ -10,7 +10,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -41,7 +41,8 @@ public final class CommandHintRenderer {
         EditBox editBox = outerAcc.getInput();
         if (editBox == null) return originalK;
 
-        ParseResults<SharedSuggestionProvider> parseResults = outerAcc.getCurrentParse();
+        ParseResults<SuggestionContext> parseResults = outerAcc.getCurrentParseResult() != null
+                ? outerAcc.getCurrentParseResult().parseResults() : null;
         String commandPath = getCommandPath(parseResults);
         CommandDescriptionRegistry registry = CommandDescriptionRegistry.getInstance();
         int maxBoxWidth = originalK;
@@ -76,7 +77,8 @@ public final class CommandHintRenderer {
         EditBox editBox = outerAcc.getInput();
         if (editBox == null) return;
 
-        ParseResults<SharedSuggestionProvider> parseResults = outerAcc.getCurrentParse();
+        ParseResults<SuggestionContext> parseResults = outerAcc.getCurrentParseResult() != null
+                ? outerAcc.getCurrentParseResult().parseResults() : null;
         String commandPath = getCommandPath(parseResults);
         CommandDescriptionRegistry registry = CommandDescriptionRegistry.getInstance();
         String fullInputText = editBox.getValue();
@@ -118,23 +120,23 @@ public final class CommandHintRenderer {
     /**
      * 通过 Brigadier 解析上下文，提取当前命令节点路径（如 "tp"、"player.attack"）
      */
-    public static String getCommandPath(ParseResults<SharedSuggestionProvider> parseResults) {
+    public static String getCommandPath(ParseResults<SuggestionContext> parseResults) {
         if (parseResults == null) return "";
 
         var contextBuilder = parseResults.getContext();
         if (contextBuilder == null) return "";
 
-        List<ParsedCommandNode<SharedSuggestionProvider>> nodes = contextBuilder.getNodes();
+        List<ParsedCommandNode<SuggestionContext>> nodes = contextBuilder.getNodes();
         if (nodes == null || nodes.isEmpty()) return "";
 
         StringBuilder path = new StringBuilder();
         for (int i = 0; i < nodes.size(); i++) {
-            CommandNode<SharedSuggestionProvider> node = nodes.get(i).getNode();
+            CommandNode<SuggestionContext> node = nodes.get(i).getNode();
             String segment;
 
-            if (node instanceof com.mojang.brigadier.tree.LiteralCommandNode<SharedSuggestionProvider> literalNode) {
+            if (node instanceof com.mojang.brigadier.tree.LiteralCommandNode<SuggestionContext> literalNode) {
                 segment = literalNode.getLiteral();
-            } else if (node instanceof com.mojang.brigadier.tree.ArgumentCommandNode<SharedSuggestionProvider, ?> argNode) {
+            } else if (node instanceof com.mojang.brigadier.tree.ArgumentCommandNode<SuggestionContext, ?> argNode) {
                 segment = argNode.getName();
             } else {
                 continue;
