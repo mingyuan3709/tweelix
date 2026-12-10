@@ -37,7 +37,6 @@ public class CommandDescriptionRegistry {
         hint = lookupCommandKey("commands.generic." + suggestionText + ".description");
         if (hint != null) return hint;
 
-        // 本模组命令描述查找
         Component modHint = getModCommandHint(suggestionText);
         if (modHint != null) return modHint;
 
@@ -130,7 +129,6 @@ public class CommandDescriptionRegistry {
      * 顺序：{@code tweelix.command.<name>.description} → 配置 comment → 配置 name
      */
     private static Component getModCommandHint(String suggestion) {
-        // 专用命令描述
         String cmdKey = "tweelix.command." + suggestion + ".description";
         if (Language.getInstance().has(cmdKey)) {
             return Component.translatable(cmdKey);
@@ -138,7 +136,6 @@ public class CommandDescriptionRegistry {
 
         String[] cats = {"generic", "display", "tweaks"};
 
-        // 配置项 name
         for (String cat : cats) {
             String nameKey = "tweelix.config." + cat + ".name." + suggestion;
             if (Language.getInstance().has(nameKey)) {

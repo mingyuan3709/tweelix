@@ -48,7 +48,6 @@ public class MiningTweaks {
     private static boolean registered = false;
     private static final MiningTweaks INSTANCE = new MiningTweaks();
     private static final List<Block> PERIMETER_OUTLINE_BLOCKS = new ArrayList<>();
-    // 缓存谓词列表
     private static List<Predicate<BlockState>> BLACKLIST_BLOCKS = List.of();
     private static List<Predicate<BlockState>> FORTUNE_BLOCKS = List.of();
     private static List<Predicate<BlockState>> SILK_TOUCH_BLOCKS = List.of();
@@ -172,7 +171,7 @@ public class MiningTweaks {
                             .anyMatch(entry -> entry.getKey().is(Enchantments.SILK_TOUCH));
                     if (inFortune) {
                         boolean hasFortune = enchantments.entrySet().stream().anyMatch(entry -> entry.getKey().is(Enchantments.FORTUNE));
-                        return !(hasSilk || hasFortune); // 都没有则阻止
+                        return !(hasSilk || hasFortune);
                     } else {
                         return !hasSilk;
                     }
@@ -309,7 +308,6 @@ public class MiningTweaks {
         // 掉落物已知时走正常规则（垃圾放行，非垃圾拦截）
         if (getSuspiciousDrop(pos) != null) return null;
 
-        // 探测进行中
         if (probingPos != null && probingPos.equals(pos)) {
             return InteractionResult.FAIL;
         }
@@ -392,7 +390,6 @@ public class MiningTweaks {
             }
             return;
         }
-        // 松开左键后允许重新探测同一方块
         if (probedPos != null && !client.options.keyAttack.isDown()) {
             probedPos = null;
         }

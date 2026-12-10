@@ -36,7 +36,6 @@ public class Tweelix implements ModInitializer {
             }
         });
 
-        // 统一在客户端命令注册事件中处理所有客户端命令
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
 
             TweelixCommonCommands.register(dispatcher, FabricClientCommandSource::sendFeedback);

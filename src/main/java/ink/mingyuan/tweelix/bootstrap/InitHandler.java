@@ -20,19 +20,15 @@ public class InitHandler implements IInitializationHandler {
     @Override
     public void registerModHandlers() {
 
-        // 注册配置
         ConfigManager.getInstance().registerConfigHandler(Reference.MOD_ID, TweelixConfig.INSTANCE);
 
-        //把配置界面注册到 MaLiLib 的全局配置屏幕中
         Registry.CONFIG_SCREEN.registerConfigScreenFactory(new ModInfo("tweelix", "Tweelix", GuiConfigs::new));
 
-        // 注册输入事件
         InputEventHandler.getKeybindManager().registerKeybindProvider(InputHandler.getInstance());
         InputEventHandler.getInputManager().registerKeyboardInputHandler(InputHandler.getInstance());
         InputEventHandler.getInputManager().registerMouseInputHandler(InputHandler.getInstance());
         TimeManager.init();
 
-        // 注册功能模块
         FeaturesManager.register(VisitorMode::init);
         FeaturesManager.register(MiningTweaks.getInstance()::init);
         FeaturesManager.register(BedrockCeiling::init);

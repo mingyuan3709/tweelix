@@ -47,7 +47,6 @@ public class VisitorMode {
         ClientUseEvents.BLOCK.register(TweelixEventFactory.EventPriority.HIGHEST, (player, hand, hitResult, stack) -> {
             if (shouldSkip(player)) return InteractionResult.PASS;
 
-            // 1. 拦截展示框放置
             if (stack.is(Items.ITEM_FRAME) || stack.is(Items.GLOW_ITEM_FRAME)) {
                 NotifyUtil.sendFeatureActionbar(Generic.VISITOR_MODE, "tweelix.mining_tweaks.blocked.place.message");
                 return InteractionResult.FAIL;
@@ -69,12 +68,10 @@ public class VisitorMode {
                 return InteractionResult.FAIL;
             }
 
-            // 3. 允许交互的红石、门窗、容器等方块直接放行
             if (isInteractableBlock(block, level, pos)) {
                 return InteractionResult.PASS;
             }
 
-            // 4. 如果手里拿着方块想要放置 拦截
             if (stack.getItem() instanceof BlockItem) {
                 NotifyUtil.sendFeatureActionbar(Generic.VISITOR_MODE, "tweelix.mining_tweaks.blocked.place.message");
                 return InteractionResult.FAIL;
@@ -87,7 +84,6 @@ public class VisitorMode {
         ClientUseEvents.ENTITY.register(TweelixEventFactory.EventPriority.HIGHEST, (player, hand, entity, hitResult) -> {
             if (shouldSkip(player)) return InteractionResult.PASS;
 
-            // 限制对物品展示框的非空手交互
             if (entity instanceof ItemFrame) {
                 ItemStack handStack = player.getItemInHand(hand);
                 if (handStack.isEmpty()) {

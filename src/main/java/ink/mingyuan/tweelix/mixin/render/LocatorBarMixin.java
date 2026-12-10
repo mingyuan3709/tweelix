@@ -52,7 +52,6 @@ public class LocatorBarMixin {
         TrackedWaypoint waypoint = this.tweelix$currentWaypoint;
         Entity camera = this.minecraft.getCameraEntity();
 
-        // 检查是否是方向点
         boolean isCardinal = waypoint != null &&
                 waypoint.id().left().map(CardinalDirectionFeature::isCardinal).orElse(false);
 

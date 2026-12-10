@@ -14,7 +14,6 @@ public class ProtectSuspiciousBlocksSub {
     private static final String TRANSLATION_KEY = Reference.MOD_ID + ".sub_config.protect_suspicious_blocks";
 
     private static final ImmutableList<String> DEFAULT_JUNK_ITEMS = ImmutableList.of(
-            // 常见杂物
             "minecraft:flower_pot",
             "minecraft:suspicious_stew",
             "minecraft:coal",
@@ -32,11 +31,9 @@ public class ProtectSuspiciousBlocksSub {
             "minecraft:iron_axe",
             "minecraft:gold_nugget",
             "minecraft:string",
-            // 整类杂物
             "#minecraft:dyes",
             "#minecraft:candles",
             "#minecraft:hanging_signs",
-            // 染色玻璃板
             "minecraft:white_stained_glass_pane",
             "minecraft:orange_stained_glass_pane",
             "minecraft:magenta_stained_glass_pane",

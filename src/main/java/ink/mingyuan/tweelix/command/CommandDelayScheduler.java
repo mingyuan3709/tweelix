@@ -32,7 +32,6 @@ public class CommandDelayScheduler {
      */
     public void schedule(String command, int ticks) {
         if (ticks <= 0 || command == null || command.isEmpty()) return;
-        // 包装为 Runnable
         schedule(() -> ink.mingyuan.tweelix.util.Util.sendCommandOrChat(command), ticks);
     }
 

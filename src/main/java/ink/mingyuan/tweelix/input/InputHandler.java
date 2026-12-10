@@ -75,7 +75,7 @@ public class InputHandler implements IKeybindProvider, IKeyboardInputHandler, IM
         if (config instanceof ConfigBoolean boolConfig) {
             boolean newValue = useForceValue ? forceToNewValue : !boolConfig.getBooleanValue();
             boolConfig.setBooleanValue(newValue);
-            TweelixConfig.INSTANCE.save(); // 保存配置
+            TweelixConfig.INSTANCE.save();
 
             if (Minecraft.getInstance().player != null) {
                 NotifyUtil.sendToggleMessage(config, newValue);

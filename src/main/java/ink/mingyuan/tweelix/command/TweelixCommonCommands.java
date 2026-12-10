@@ -19,14 +19,12 @@ public class TweelixCommonCommands {
 
     public static <S> void register(CommandDispatcher<S> dispatcher, MessageSender<S> sender) {
 
-        // 统一的根命令 /tweelix
         LiteralArgumentBuilder<S> rootCommand = LiteralArgumentBuilder.<S>literal("tweelix")
                 .executes(context -> {
                     sender.send(context.getSource(), Component.translatable("tweelix.command.usage"));
                     return 1;
                 });
 
-        // 动作 A：/tweelix openConfigGui -> 打开配置大界面
         rootCommand.then(LiteralArgumentBuilder.<S>literal("openConfigGui")
                 .executes(context -> {
                     Minecraft.getInstance().execute(InputHandler::executeOpenConfigGui);
@@ -34,7 +32,6 @@ public class TweelixCommonCommands {
                     return 1;
                 }));
 
-        // 动作 B：/tweelix crosshairCopy -> 触发准星数据复制
         rootCommand.then(LiteralArgumentBuilder.<S>literal("crosshairCopy")
                 .executes(context -> {
                     Minecraft.getInstance().execute(InputHandler::executeCrosshairCopy);
@@ -42,14 +39,12 @@ public class TweelixCommonCommands {
                     return 1;
                 }));
 
-        // 功能 C：/tweelix emptyInventory -> 一键清空背包
         rootCommand.then(LiteralArgumentBuilder.<S>literal("emptyInventory")
                 .executes(context -> {
                     Minecraft.getInstance().execute(InputHandler::executeEmptyInventory);
                     return 1;
                 }));
 
-        // 功能 D：/tweelix exportkeys -> 导出命令 Key
         rootCommand.then(LiteralArgumentBuilder.<S>literal("exportkeys")
                 .executes(context -> {
                     boolean exported = CommandExporter.exportAllCommandKeys();
@@ -59,13 +54,10 @@ public class TweelixCommonCommands {
                     return exported ? 1 : 0;
                 }));
 
-        // 功能 E：/tweelix delay <command1> <time> <command2>
-        // 立刻执行 command1，延迟 <time> 后执行 command2
         rootCommand.then(LiteralArgumentBuilder.<S>literal("delay")
                 .then(RequiredArgumentBuilder.<S, String>argument("all", StringArgumentType.greedyString())
                         .executes(context -> {
                             String all = StringArgumentType.getString(context, "all");
-                            // 在输入中查找时间标记（如 5t, 2s, 1m）
                             String[] tokens = all.split("\\s+");
                             int timeIdx = -1;
                             for (int i = 0; i < tokens.length; i++) {
@@ -80,14 +72,12 @@ public class TweelixCommonCommands {
                                 return 0;
                             }
 
-                            // 命令1 = 时间标记之前的所有内容
                             StringBuilder cmd1 = new StringBuilder();
                             for (int i = 0; i < timeIdx; i++) {
                                 if (!cmd1.isEmpty()) cmd1.append(' ');
                                 cmd1.append(tokens[i]);
                             }
 
-                            // 时间 = 时间标记本身
                             String timeRaw = tokens[timeIdx];
                             int ticks = parseDelayTicks(timeRaw);
                             if (ticks <= 0) {
@@ -95,16 +85,13 @@ public class TweelixCommonCommands {
                                 return 0;
                             }
 
-                            // 命令2 = 时间标记之后的所有内容
                             StringBuilder cmd2 = new StringBuilder();
                             for (int i = timeIdx + 1; i < tokens.length; i++) {
                                 if (!cmd2.isEmpty()) cmd2.append(' ');
                                 cmd2.append(tokens[i]);
                             }
 
-                            // 执行命令1
                             Util.sendCommandOrChat(cmd1.toString());
-                            // 调度命令2
                             CommandDelayScheduler.getInstance().schedule(cmd2.toString(), ticks);
                             sender.send(context.getSource(), Component.translatable(
                                     "tweelix.command.delay.scheduled",
@@ -116,7 +103,6 @@ public class TweelixCommonCommands {
                 )
         );
 
-        // 批量假人命令：/tweelix batchplayer <prefix> <start> <end> <subcommand...>
         rootCommand.then(LiteralArgumentBuilder.<S>literal("batchplayer")
                 .then(RequiredArgumentBuilder.<S, String>argument("prefix", StringArgumentType.word())
                         .then(RequiredArgumentBuilder.<S, Integer>argument("start", IntegerArgumentType.integer())

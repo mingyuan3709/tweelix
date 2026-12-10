@@ -33,7 +33,6 @@ public class TranslationUtil {
                 return I18n.get(key, args);
             }
         } catch (Exception ignored) {
-            // 安全回退
         }
         return key;
     }

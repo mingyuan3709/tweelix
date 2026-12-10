@@ -53,7 +53,6 @@ public final class BedrockCeiling {
     }
 
     private static void onClientTickEnd(Minecraft client) {
-        //没开配置 → 清缓存,退出
         if (!Display.DRAW_BEDROCK_CEILING_BLOCKS.getBooleanValue()) {
             clearCache();
             return;
@@ -61,7 +60,6 @@ public final class BedrockCeiling {
 
         if (client.level == null || client.player == null) return;
 
-        //不是下界 或者 玩家高度低于120  → 清缓存
         if (!isNether(client.level) || client.player.getY() < MIN_PLAYER_Y_FOR_SCAN) {
             clearCache();
             return;
@@ -69,11 +67,9 @@ public final class BedrockCeiling {
 
         playerY = (int) client.player.getY();
 
-        //每隔固定时间才触发一次扫描
         if (TimeManager.isTickCoolingDown(SCAN_COOLDOWN_KEY)) return;
         TimeManager.setTickCooldown(SCAN_COOLDOWN_KEY, (int) UPDATE_INTERVAL);
 
-        //获取玩家脚下的区块坐标（chunkX, chunkZ）
         ChunkPos playerChunk = ChunkPos.containing(client.player.blockPosition());
         Set<BlockPos> newCache = new HashSet<>();
 
@@ -125,7 +121,6 @@ public final class BedrockCeiling {
     private static @NonNull IntBoundingBox getIntBoundingBox(BlockPos pos) {
         IntBoundingBox bb;
 
-        //如果玩家是想要在下面上天花板
         if(playerY<123 && playerY > MIN_PLAYER_Y_FOR_SCAN ){
              bb = new IntBoundingBox(
                     pos.getX(), pos.getY()+1, pos.getZ(),

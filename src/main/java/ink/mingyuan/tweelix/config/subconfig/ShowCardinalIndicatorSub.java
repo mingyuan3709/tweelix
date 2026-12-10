@@ -15,7 +15,7 @@ public class ShowCardinalIndicatorSub {
 
     public static final ConfigOptionList DISPLAY_MODE = new ConfigOptionList(
             "displayMode",
-            DisplayMode.ENGLISH,   // 默认英文
+            DisplayMode.ENGLISH,
             "Select the display mode for the directional marker"
     ).apply(TRANSLATION_KEY);
 

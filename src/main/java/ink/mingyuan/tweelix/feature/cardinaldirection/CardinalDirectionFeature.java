@@ -127,7 +127,6 @@ public final class CardinalDirectionFeature {
         else if (WEST_UUID.equals(uuid)) base = "W";
         else return null;
 
-        // 应用当前显示模式
         ShowCardinalIndicatorSub.DisplayMode mode = ShowCardinalIndicatorSub.getCurrentMode();
 
         return mode.apply(base);

@@ -78,20 +78,12 @@ dependencies {
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     implementation "fi.dy.masa.malilib:malilib-fabric-${project.minecraft_version}:${project.malilib_version}"
-    //implementation "maven.modrinth:GcWjdA9I:gWgYWYFw"
-
     implementation "fi.dy.masa.litematica:litematica-fabric-${project.minecraft_version}:${project.litematica_version}"
-    //implementation "maven.modrinth:bEpr0Arc:HY9kZb7x"
-
     implementation "com.terraformersmc:modmenu:${project.mod_menu_version}"
-    //implementation "maven.modrinth:modmenu:${project.mod_menu_version}"
-
     implementation("me.fallenbreath:conditional-mixin-fabric:${project.conditionalmixin_version}")
 
-    // Iris API 编译期依赖：26.4 jar 未上传，暂用 26.3（IrisApi v0 接口不变）
+    // GameRendererMixin 直接引用 IrisApi v0；26.4 jar 未上传，暂用 26.3 编译
     compileOnly "maven.modrinth:iris:${project.iris_version}"
-    // Sodium 未被源码引用，且 26.4 jar 不可用，暂不声明
-    //compileOnly "maven.modrinth:sodium:${project.sodium_version}"
 }
 
 processResources {

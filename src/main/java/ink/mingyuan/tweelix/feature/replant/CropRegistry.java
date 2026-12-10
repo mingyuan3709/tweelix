@@ -15,9 +15,7 @@ import java.util.Map;
 public class CropRegistry {
     private static final Map<Block, Item> SEED_MAP = new HashMap<>();
 
-    // 原版映射
     private static void addVanillaMappings() {
-        // 农作物
         put(Blocks.WHEAT, Items.WHEAT_SEEDS);
         put(Blocks.BEETROOTS, Items.BEETROOT_SEEDS);
         put(Blocks.CARROTS, Items.CARROT);
@@ -29,7 +27,6 @@ public class CropRegistry {
         put(Blocks.NETHER_WART, Items.NETHER_WART);
         put(Blocks.COCOA, Items.COCOA_BEANS);
 
-        // 树木
         put(Blocks.OAK_LOG, Items.OAK_SAPLING);
         put(Blocks.SPRUCE_LOG, Items.SPRUCE_SAPLING);
         put(Blocks.BIRCH_LOG, Items.BIRCH_SAPLING);

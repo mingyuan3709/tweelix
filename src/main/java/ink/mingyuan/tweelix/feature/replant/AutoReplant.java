@@ -43,7 +43,6 @@ public class AutoReplant {
     private AutoReplant() {}
 
     public void init() {
-        // 开始挖掘时记录方块状态
         ClientAttackEvents.BLOCK.register((player, pos, direction) -> {
             if (!Tweaks.AUTO_REPLANT.getBooleanValue()) return InteractionResult.PASS;
 
@@ -71,28 +70,23 @@ public class AutoReplant {
     }
 
     private void attemptReplant(LocalPlayer player, BlockPos pos, BlockState state) {
-        // 蹲下不补种
         if (AutoReplantSub.CANCEL_ON_SNEAK.getBooleanValue() && player.isShiftKeyDown()) return;
 
-        // 创造模式检查
         if (player.isCreative() && !AutoReplantSub.REPLANT_IN_CREATIVE.getBooleanValue()) return;
 
         Block block = state.getBlock();
         Item seedItem = CropRegistry.getSeed(block);
         if (seedItem == null) return;
 
-        // 检查成熟收获开关
         if (AutoReplantSub.ONLY_MATURE.getBooleanValue()) {
             if (!isFullyGrown(block, state)) return;
         }
 
-        //检查树木补种开关
         if (!AutoReplantSub.REPLANT_TREES.getBooleanValue() && (
                 block instanceof RotatedPillarBlock ||
                         block == Blocks.CRIMSON_STEM || block == Blocks.WARPED_STEM
         )) return;
 
-        // 在快捷栏寻找种子
         Inventory inv = player.getInventory();
         int hotbarSlot = -1;
         for (int i = 0; i < 9; i++) {
@@ -101,13 +95,11 @@ public class AutoReplant {
                 break;
             }
         }
-        // 2. 快捷栏没有，尝试从背包移动过来
         if (hotbarSlot == -1) {
             hotbarSlot = moveSeedToHotbar(player, seedItem);
         }
 
         if (hotbarSlot == -1) {
-            // 整个背包都没有种子，在此发送提示
             return;
         }
 
@@ -118,7 +110,6 @@ public class AutoReplant {
 
         Minecraft client = Minecraft.getInstance();
 
-        // 清理过期的保护
         protectedUntil.entrySet().removeIf(entry -> {
             assert client.level != null;
             return entry.getValue() < client.level.getGameTime();
@@ -152,7 +143,6 @@ public class AutoReplant {
         ItemStack stack = player.getInventory().getItem(slot);
         if (stack.isEmpty()) return;
 
-        // 同步快捷栏
         Inventory inv = player.getInventory();
         int prevSlot = inv.getSelectedSlot();
         boolean slotChanged = prevSlot != slot;
@@ -161,7 +151,6 @@ public class AutoReplant {
             Objects.requireNonNull(client.getConnection()).send(new ServerboundSetCarriedItemPacket(slot));
         }
 
-        // 根据原方块类型计算交互目标
         BlockPos supportPos;
         Direction facing;
         Vec3 hitVec;
@@ -186,7 +175,6 @@ public class AutoReplant {
         InteractionResult result = client.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
 
         if (result.consumesAction()) {
-            // 种植成功，将该位置保护起来
             protectedUntil.put(task.pos.immutable(), level.getGameTime() + PROTECT_TICKS);
 
             // 停止当前挖掘，防止破坏新作物
@@ -195,7 +183,6 @@ public class AutoReplant {
             }
         }
 
-        // 恢复槽位
         if (slotChanged) {
             inv.setSelectedSlot(prevSlot);
             client.getConnection().send(new ServerboundSetCarriedItemPacket(prevSlot));
@@ -233,7 +220,6 @@ public class AutoReplant {
         Inventory inv = player.getInventory();
         InventoryMenu menu = player.inventoryMenu;
 
-        // 在背包（9-35）中查找种子
         int backpackSlot = -1;
         for (int i = 9; i < 36; i++) {
             if (inv.getItem(i).getItem() == seedItem) {
@@ -241,7 +227,7 @@ public class AutoReplant {
                 break;
             }
         }
-        if (backpackSlot == -1) return -1; // 背包也没有
+        if (backpackSlot == -1) return -1;
 
         // 选择目标快捷栏槽位：优先空位，否则使用当前选中槽位
         int targetHotbarSlot = -1;

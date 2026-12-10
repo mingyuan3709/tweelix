@@ -37,21 +37,15 @@ public abstract class CameraMixin {
         FreeCam handler = FreeCam.getInstance();
         if (!handler.isActive()) return;
 
-        // 标记相机已初始化
         this.initialized = true;
-        // 设置脱离状态
         this.detached = !FreeCameraSub.HIDE_PLAYER.getBooleanValue();
 
-        // 计算插值位置和旋转（保持与原逻辑一致）
         Vec3 interpolatedPos = handler.getInterpolatedPos(partialTick);
         float interpolatedYaw = Mth.rotLerp(partialTick, handler.getPrevYaw(), handler.getYaw());
         float interpolatedPitch = Mth.lerp(partialTick, handler.getPrevPitch(), handler.getPitch());
 
-        // 应用自由摄像机数据
         this.setRotation(interpolatedYaw, interpolatedPitch);
         this.setPosition(interpolatedPos);
-
-        // 取消原方法执行，完全替换
         ci.cancel();
     }
 

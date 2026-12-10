@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.entity.SignTextSlot;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -27,10 +28,11 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
     @Shadow @Final protected SignBlockEntity sign;
     @Shadow @Final private String[] messages;
     @Shadow @Final private SignTextSlot slot;
-    @Shadow private SignText.Mutable text;
+    @Shadow @Final private SignText.Mutable text;
 
     // 26.4：单行 TextFieldHelper signField / line 字段已移除，改为 signLines(SignLineEditBox[]) 数组。
     // SignLineEditBox 为包级私有类，通过反射访问该数组。
+    @Unique
     private static Field tweelix$signLinesField() {
         try {
             Field f = AbstractSignEditScreen.class.getDeclaredField("signLines");
@@ -41,6 +43,7 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
         }
     }
 
+    @Unique
     private Object tweelix$getSignLines() {
         try {
             return tweelix$signLinesField().get(this);
@@ -91,7 +94,6 @@ public abstract class AbstractSignEditScreenMixin implements ISignScreenBridge {
 
     @Override
     public void tweelix$bulkUpdateLines(List<String> lines, int targetCursorLine) {
-        // 1. 更新所有行
         for (int i = 0; i < 4; i++) {
             String lineContent = (i < lines.size()) ? lines.get(i) : "";
             this.messages[i] = lineContent;

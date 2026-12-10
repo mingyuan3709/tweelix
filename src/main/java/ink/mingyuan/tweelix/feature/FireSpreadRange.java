@@ -339,12 +339,10 @@ public final class FireSpreadRange {
         int z = pos.getZ();
         float e = INNER_INSET;
 
-        // 四个侧面
         drawBox(buffer, cameraPos, x - 2, y - 1, z - 1, x - 1 - e, y + 5, z + 2, OUTER_COLOR);
         drawBox(buffer, cameraPos, x + 2 + e, y - 1, z - 1, x + 3, y + 5, z + 2, OUTER_COLOR);
         drawBox(buffer, cameraPos, x - 1, y - 1, z - 2, x + 2, y + 5, z - 1 - e, OUTER_COLOR);
         drawBox(buffer, cameraPos, x - 1, y - 1, z + 2 + e, x + 2, y + 5, z + 3, OUTER_COLOR);
-        // 正上方 / 正下方
         drawBox(buffer, cameraPos, x - 1, y + 5 + e, z - 1, x + 2, y + 6, z + 2, OUTER_COLOR);
         drawBox(buffer, cameraPos, x - 1, y - 2, z - 1, x + 2, y - 1 - e, z + 2, OUTER_COLOR);
     }

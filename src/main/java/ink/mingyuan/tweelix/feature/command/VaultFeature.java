@@ -8,7 +8,6 @@ import ink.mingyuan.tweelix.util.Util;
 import java.util.List;
 import java.util.function.Consumer;
 
-// 假人开宝库
 public class VaultFeature {
 
     public static final VaultFeature INSTANCE = new VaultFeature();

@@ -17,24 +17,20 @@ public class DynamicMatchHelper {
 
         String itemId = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
 
-        // 1. 标签匹配：规则以 # 开头
         if (rule.startsWith("#")) {
             String tagName = rule.substring(1);
             return matchesTag(stack.getItem(), tagName);
         }
 
-        // 2. 正则匹配：规则以 "regex:" 开头
         if (rule.startsWith("regex:")) {
             String regex = rule.substring(6);
             return matchesRegex(itemId, regex);
         }
 
-        // 3. 通配符匹配：规则包含 * 或 ?
         if (rule.contains("*") || rule.contains("?")) {
             return matchesWildcard(itemId, rule);
         }
 
-        // 4. 默认：包含匹配
         return itemId.contains(rule);
     }
 
@@ -66,7 +62,6 @@ public class DynamicMatchHelper {
             } else if (c == '?') {
                 sb.append(".");
             } else if (".+()[]{}|\\^$".indexOf(c) >= 0) {
-                // 转义正则元字符
                 sb.append('\\').append(c);
             } else {
                 sb.append(c);

@@ -27,7 +27,6 @@ public class GuiConfigs extends GuiConfigsBase {
         super.initGui();
         this.clearOptions();
 
-        // Add tab buttons
         int x = 10;
         for (ConfigGuiTab currentTab : ConfigGuiTab.values()) {
             x += this.createButton(x, currentTab) + 2;
@@ -58,7 +57,7 @@ public class GuiConfigs extends GuiConfigsBase {
         @Override
         public void actionPerformedWithButton(ButtonBase button, int mouseButton) {
             GuiConfigs.currentTab = this.targetTab;
-            this.parent.reCreateListWidget(); // Apply new config width
+            this.parent.reCreateListWidget();
             Objects.requireNonNull(this.parent.getListWidget()).resetScrollbarPosition();
             this.parent.initGui();
         }

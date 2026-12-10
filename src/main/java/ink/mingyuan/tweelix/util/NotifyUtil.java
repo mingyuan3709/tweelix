@@ -42,14 +42,11 @@ public final class NotifyUtil {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
-        // 1. 全局通知总开关拦截
         if (!Generic.DEFAULT_PROMPT.getBooleanValue()) return;
 
-        // 2. 防刷屏冷却检查（仅在 useCooldown 为 true 时触发）
         if (useCooldown && TimeManager.checkAndRecordMillisCooldown(
                 "prompt_" + errorKey, DefaultPromptSub.PROMPT_COOLDOWN::getIntegerValue)) return;
 
-        // 3. 黑名单过滤（仅匹配功能名称）
         String featureName = Component.translatable(feature.getTranslatedName()).getString();
         List<?> rawBlocked = DefaultPromptSub.BLOCKED_FEATURES.getStrings();
 
@@ -67,7 +64,6 @@ public final class NotifyUtil {
         }
 
 
-        // 4. 解析文本样式与颜色
         boolean shouldBold = DefaultPromptSub.BOLD_TEXT.getBooleanValue();
 
         TextColor prefixColor = TextColor.fromRgb(DefaultPromptSub.PREFIX_COLOR.getIntegerValue() & 0xFFFFFF);
@@ -84,23 +80,18 @@ public final class NotifyUtil {
                 .withColor(textColor)
                 .withBold(shouldBold);
 
-        // 5. 链式组装 Component
         MutableComponent finalMessage = Component.empty();
 
-        // 拼接模组前缀：[Tweelix]
         if (DefaultPromptSub.SHOW_MOD_PREFIX.getBooleanValue()) {
             finalMessage.append(Component.literal("[Tweelix] ").withStyle(prefixStyle));
         }
 
-        // 拼接具体功能前缀
         if (DefaultPromptSub.SHOW_PREFIX.getBooleanValue()) {
             finalMessage.append(Component.literal("[").append(Component.translatable(feature.getTranslatedName())).append("] ").withStyle(prefixStyle));
         }
 
-        // 拼接核心内容
         finalMessage.append(Component.translatable(errorKey, args).withStyle(contentStyle));
 
-        // 6. 根据玩家配置动态分发显示位置
         DefaultPromptSub.PromptPosition position = (DefaultPromptSub.PromptPosition) DefaultPromptSub.PROMPT_POSITION.getOptionListValue();
         if (position == DefaultPromptSub.PromptPosition.CHAT) {
             player.sendSystemMessage(finalMessage);

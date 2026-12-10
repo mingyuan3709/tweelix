@@ -37,12 +37,10 @@ public class TweelixConfig implements IConfigHandler {
 
         Reference.MOD_VERSION = modVersion;
 
-        // 主分类
         configMap.put("generic", Generic.OPTIONS);
         configMap.put("display", Display.OPTIONS);
         configMap.put("tweaks", Tweaks.OPTIONS);
 
-        // 子分类
         configMap.put("CrosshairCopySub", CrosshairCopySub.OPTIONS);
         configMap.put("DefaultPromptSub", DefaultPromptSub.OPTIONS);
         configMap.put("AntiOverMiningSub", AntiOverMiningSub.OPTIONS);
@@ -130,7 +128,7 @@ public class TweelixConfig implements IConfigHandler {
 
     @Override
     public void load() {
-        Path configFile = FileUtils.getConfigDirectory().resolve(CONFIG_FILE_NAME); // 替换
+        Path configFile = FileUtils.getConfigDirectory().resolve(CONFIG_FILE_NAME);
         if (Files.exists(configFile) && Files.isReadable(configFile)) {
             try (BufferedReader reader = Files.newBufferedReader(configFile)) {
                 JsonElement element = JsonParser.parseReader(reader);
@@ -151,7 +149,7 @@ public class TweelixConfig implements IConfigHandler {
 
     @Override
     public void save() {
-        Path dir = FileUtils.getConfigDirectory(); // 替换
+        Path dir = FileUtils.getConfigDirectory();
         if (!Files.exists(dir)) {
             FileUtils.createDirectoriesIfMissing(dir);
         }
@@ -162,7 +160,6 @@ public class TweelixConfig implements IConfigHandler {
             }
             configMap.forEach((cat, opts) -> ConfigUtils.writeConfigBase(root, cat, opts));
 
-            // 使用 Gson 写入
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             Path configFile = dir.resolve(CONFIG_FILE_NAME);
             try (BufferedWriter writer = Files.newBufferedWriter(configFile)) {
